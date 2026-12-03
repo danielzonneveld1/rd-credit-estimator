@@ -23,6 +23,8 @@
   .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
   .byline { font-size: 12.5px; color: var(--muted); }
   .notice { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .sample { margin-left: auto; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .sample:hover { text-decoration: underline; }
   .tag { font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--warn);
     background: var(--warn-soft); border-radius: 999px; padding: 3px 10px; }
   .eyebrow { margin: 18px 0 0; font-size: 14px; color: var(--muted); font-weight: 500; }
@@ -121,7 +123,7 @@
     <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#17181a"/><circle cx="13" cy="13" r="4.2" fill="#e2582b"/></svg><span>Torque</span></div>
     <span class="byline">A concept for Rivet by Daniel Zonneveld · not an official Rivet product</span>
   </div>
-  <div class="notice"><span class="tag">Illustrative estimate, not tax advice</span><span>Federal credit only</span></div>
+  <div class="notice"><span class="tag">Illustrative estimate, not tax advice</span><span>Federal credit only</span><a id="sampleLink" class="sample" href="/targets">See it as outbound: 10 AI startups with estimates pre-loaded →</a></div>
   <p class="eyebrow" id="eyebrow" hidden>R&amp;D Credit Estimator for AI Startups</p>
   <h1 id="title">R&amp;D Credit Estimator for AI Startups</h1>
   <p class="lede">The federal R&amp;D credit pays back part of what you spend building product, and for AI teams that includes GPU and cloud compute. Enter a few numbers to see what you could get back and how.</p>
@@ -376,6 +378,7 @@
   function setCompany(name) {
     company = (name || "").trim().slice(0, 80);
     $("eyebrow").hidden = !company;
+    $("sampleLink").hidden = !!company;
     $("title").textContent = company ? "Estimate for " + company : "R&D Credit Estimator for AI Startups";
     document.title = company ? "R&D credit estimate for " + company + " · Torque" : "Torque · R&D Credit Estimator for AI Startups";
     lead.elements.lead_company.value = company;
