@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R&amp;D Credit Estimator for AI Startups</title>
+<meta name="description" content="Estimate your federal R&D tax credit, including development compute (GPU and cloud spend). Illustrative estimate, not tax advice.">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --ink: #17181a;
+    --muted: #63666c;
+    --line: #e4e2dc;
+    --accent: #2f5bea;
+    --accent-soft: #e8eefd;
+    --compute: #e2582b;
+    --compute-soft: #fdeee8;
+    --good: #1c7c4d;
+    --good-soft: #e5f4ec;
+    --bad: #9a3b1d;
+    --bad-soft: #f8ebe5;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 32px 20px 64px; }
+
+  header { margin-bottom: 28px; }
+  .tag {
+    display: inline-block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: var(--card);
+  }
+  h1 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; margin: 14px 0 8px; letter-spacing: -.02em; }
+  h1 .for { color: var(--accent); }
+  .lede { color: var(--muted); max-width: 680px; margin: 0; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card + .card { margin-top: 16px; }
+  .results { position: sticky; top: 16px; }
+  @media (max-width: 900px) { .results { position: static; } }
+
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+  fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+  fieldset:last-child { margin-bottom: 0; }
+  legend { font-weight: 600; margin-bottom: 10px; padding: 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row.three { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 520px) { .row, .row.three { grid-template-columns: 1fr; } }
+
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  label > span.l { display: block; margin-bottom: 5px; color: var(--ink); font-weight: 500; }
+  .field { position: relative; }
+  .field .pre, .field .suf { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+  .field .pre { left: 11px; }
+  .field .suf { right: 11px; }
+  input[type=text], input[type=email], input[type=number] {
+    width: 100%; font: inherit; color: var(--ink); background: #fff;
+    border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; outline: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .field.money input { padding-left: 24px; }
+  .field.pct input { padding-right: 28px; }
+  input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .compute-field input { border-color: #f1c3b1; background: #fffaf8; }
+  .compute-field input:focus { border-color: var(--compute); box-shadow: 0 0 0 3px var(--compute-soft); }
+  .hint { display: block; margin-top: 5px; font-size: 12px; line-height: 1.4; }
+  .pill-compute { display: inline-block; font-size: 11px; font-weight: 600; color: var(--compute); background: var(--compute-soft); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px; }
+  .check { display: flex; gap: 8px; align-items: center; color: var(--ink); font-size: 14px; }
+  .check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+  .headline { font-size: 13px; color: var(--muted); margin: 0; }
+  .big { font-size: clamp(30px, 4.2vw, 44px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin: 4px 0 6px; font-variant-numeric: tabular-nums; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; }
+  .method { display: inline-block; margin-top: 10px; font-size: 12px; background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 3px 8px; }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+  .stat { border: 1px solid var(--line); border-radius: 11px; padding: 14px; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-size: 22px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat .d { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .badge { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 2px 9px; }
+  .badge.yes { background: var(--good-soft); color: var(--good); }
+  .badge.no { background: var(--bad-soft); color: var(--bad); }
+
+  .bars { margin-top: 4px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 90px; gap: 10px; align-items: center; margin: 9px 0; font-size: 13px; }
+  @media (max-width: 520px) { .bar { grid-template-columns: 110px 1fr 76px; } }
+  .bar .track { height: 12px; background: #f0efea; border-radius: 6px; overflow: hidden; }
+  .bar .fill { height: 100%; background: var(--accent); border-radius: 6px; transition: width .25s ease; }
+  .bar.compute .fill { background: var(--compute); }
+  .bar.compute .name { color: var(--compute); font-weight: 600; }
+  .bar .amt { text-align: right; font-variant-numeric: tabular-nums; }
+  .callout { margin-top: 12px; padding: 11px 13px; border-radius: 10px; background: var(--compute-soft); color: #6b2a12; font-size: 13px; line-height: 1.45; }
+
+  table.years { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.years td, table.years th { padding: 7px 0; border-bottom: 1px solid var(--line); text-align: left; }
+  table.years th { color: var(--muted); font-weight: 500; }
+  table.years td:last-child, table.years th:last-child { text-align: right; }
+  table.years tr.total td { font-weight: 700; border-bottom: 0; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 12px 18px; cursor: pointer;
+    background: var(--ink); color: #fff; width: 100%;
+  }
+  .btn:hover { background: #000; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); width: auto; padding: 8px 12px; font-weight: 500; font-size: 13px; }
+  .btn.ghost:hover { background: #f3f2ee; }
+  .actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+
+  #leadForm { display: none; margin-top: 14px; }
+  #leadForm.open { display: block; }
+  #leadDone { display: none; }
+  pre.payload { background: #f6f5f1; border: 1px solid var(--line); border-radius: 9px; padding: 12px; font-size: 12px; overflow: auto; max-height: 220px; }
+
+  .disclaimer { margin-top: 28px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .disclaimer strong { color: var(--ink); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+  details ul { padding-left: 18px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 9px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">Concept · Illustrative estimate, not tax advice</span>
+    <h1>R&amp;D Credit Estimator for AI Startups<span id="forCompany"></span></h1>
+    <p class="lede">Most R&amp;D calculators ask for one total. AI companies spend heavily on <strong>development compute</strong> (training runs, fine-tuning, eval clusters), and that spend can qualify too. Enter a few numbers and see your estimated federal credit, whether you can apply it against payroll tax, and what you may have left unclaimed.</p>
+  </header>
+
+  <div class="grid">
+    <!-- INPUTS -->
+    <form class="card" id="inputs" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers · tax year <span class="yr0"></span></h2>
+
+      <fieldset>
+        <legend>Team</legend>
+        <div class="row three">
+          <label><span class="l">Engineers &amp; researchers</span>
+            <div class="field"><input type="number" min="0" step="1" name="engineers" inputmode="numeric"></div>
+          </label>
+          <label><span class="l">Average salary</span>
+            <div class="field money"><span class="pre">$</span><input type="number" min="0" step="1000" name="salary" inputmode="numeric"></div>
+          </label>
+          <label><span class="l">Time on R&amp;D</span>
+            <div class="field pct"><input type="number" min="0" max="100" step="5" name="rd_pct" inputmode="numeric"><span class="suf">%</span></div>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Development spend this year</legend>
+        <label class="compute-field"><span class="l">Development compute <span class="pill-compute">AI-specific</span></span>
+          <div class="field money"><span class="pre">$</span><input type="number" min="0" step="1000" name="compute" inputmode="numeric"></div>
+          <span class="hint">GPU and cloud spend for training, fine-tuning, evals, experiments, and dev/staging environments. Exclude production hosting and inference that serves customers.</span>
+        </label>
+        <div class="row">
+          <label><span class="l">US contractors (development)</span>
+            <div class="field money"><span class="pre">$</span><input type="number" min="0" step="1000" name="contractors" inputmode="numeric"></div>
+            <span class="hint">65% of this counts.</span>
+          </label>
+          <label><span class="l">Supplies</span>
+            <div class="field money"><span class="pre">$</span><input type="number" min="0" step="500" name="supplies" inputmode="numeric"></div>
+            <span class="hint">Materials used up in R&amp;D. Not laptops or other equipment.</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Qualified R&amp;D spend in past years <span class="muted small">(optional)</span></legend>
+        <div class="row three">
+          <label><span class="l"><span class="yr1"></span></span>
+            <div class="field money"><span class="pre">$</span><input type="number" min="0" step="1000" name="py1" inputmode="numeric"></div>
+          </label>
+          <label><span class="l"><span class="yr2"></span></span>
+            <div class="field money"><span class="pre">$</span><input type="number" min="0" step="1000" name="py2" inputmode="numeric"></div>
+          </label>
+          <label><span class="l"><span class="yr3"></span></span>
+            <div class="field money"><span class="pre">$</span><input type="number" min="0" step="1000" name="py3" inputmode="numeric"></div>
+          </label>
+        </div>
+        <span class="hint muted">Same categories as above, as a total. Enter 0 for a year with no R&amp;D. Leave blank if unsure.</span>
+        <label class="check" style="margin-top:12px"><input type="checkbox" name="claimed"> We already claimed the credit for these years</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Revenue (for the payroll offset check)</legend>
+        <div class="row">
+          <label><span class="l">Year of first revenue</span>
+            <div class="field"><input type="number" min="1980" step="1" name="first_revenue" inputmode="numeric" placeholder="Leave blank if none yet"></div>
+          </label>
+          <label><span class="l">Gross receipts this year</span>
+            <div class="field money"><span class="pre">$</span><input type="number" min="0" step="10000" name="receipts" inputmode="numeric"></div>
+          </label>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- RESULTS -->
+    <div class="results">
+      <section class="card" aria-live="polite">
+        <p class="headline">Estimated federal R&amp;D credit, <span class="yr0"></span></p>
+        <div class="big" id="range">–</div>
+        <p class="sub" id="rangeNote"></p>
+        <span class="method" id="method"></span>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="k">Payroll tax offset</div>
+            <div class="v"><span class="badge" id="offsetBadge">–</span></div>
+            <div class="d" id="offsetNote"></div>
+          </div>
+          <div class="stat">
+            <div class="k">Possibly unclaimed, past 3 years</div>
+            <div class="v" id="missed">–</div>
+            <div class="d" id="missedNote"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Where the credit comes from</h2>
+        <div class="bars" id="bars"></div>
+        <div class="callout" id="computeCallout"></div>
+      </section>
+
+      <section class="card" id="pastCard">
+        <h2>Past years</h2>
+        <table class="years" id="pastTable"></table>
+        <p class="small muted" style="margin:10px 0 0">Generally you have 3 years from the original filing date to amend a return and claim a missed credit.</p>
+      </section>
+
+      <section class="card">
+        <button class="btn" id="talkBtn" type="button">Talk to a tax expert about this estimate →</button>
+        <form id="leadForm" onsubmit="return submitLead(event)">
+          <div class="row">
+            <label><span class="l">Name</span><div class="field"><input type="text" name="name" required></div></label>
+            <label><span class="l">Work email</span><div class="field"><input type="email" name="email" required></div></label>
+          </div>
+          <label><span class="l">Company</span><div class="field"><input type="text" name="lead_company" required></div></label>
+          <button class="btn" type="submit">Send my estimate</button>
+          <p class="small muted" style="margin:8px 0 0">Your estimate is attached automatically, so nobody has to ask for these numbers again.</p>
+        </form>
+        <div id="leadDone">
+          <p style="margin:12px 0 6px"><strong>Concept demo: nothing was sent.</strong> In production this would create a lead with the estimate already attached:</p>
+          <pre class="payload" id="payload"></pre>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" type="button" id="copyLink">Copy link to this estimate</button>
+          <button class="btn ghost" type="button" id="reset">Reset</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <p><strong>Illustrative estimate, not tax advice.</strong> A concept built by Daniel Zonneveld. Not affiliated with or endorsed by any tax firm. It covers the federal credit only, using the Alternative Simplified Credit (ASC) method, and leaves out state credits and Section 174/174A treatment. Whether an activity qualifies depends on the four-part test and your records.</p>
+    <details>
+      <summary>How the estimate is calculated</summary>
+      <ul>
+        <li><strong>Qualified spend (QREs)</strong> = wages × % time on R&amp;D + US contractors × 65% + supplies + development compute. Amounts paid for the right to use computers in qualified research (for example cloud GPU rental) can count as QREs under IRC §41(b)(2)(A)(iii).</li>
+        <li><strong>ASC</strong>: 14% × (QREs − 50% of the average QREs of the prior 3 years). If any one of the prior 3 years had no QREs, the credit is 6% × QREs.</li>
+        <li><strong>Range</strong>: the high end is the full credit. The low end assumes 15% of the spend doesn't qualify and that you take the reduced credit under §280C(c), which multiplies the credit by 79%.</li>
+        <li><strong>Payroll offset</strong>: available if gross receipts are under $5M and you had no gross receipts before the 5-year period ending with this year. Up to $500K a year: $250K against Social Security tax and $250K against Medicare tax. You elect it on a timely filed original return.</li>
+        <li><strong>Past years</strong>: each year is estimated at 6% of that year's spend, because the calculator doesn't have the 3 years of history before each one. That's usually a conservative floor. Credits claimed late by amending a return generally reduce income tax, often as a carryforward, and can't be taken against payroll tax.</li>
+      </ul>
+    </details>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const YEAR = 2026; // current tax year
+  const FIELDS = ["engineers","salary","rd_pct","contractors","compute","supplies","py1","py2","py3","first_revenue","receipts"];
+  const DEFAULTS = { engineers: 12, salary: 185000, rd_pct: 80, contractors: 150000, compute: 400000, supplies: 10000,
+                     py1: "", py2: "", py3: "", first_revenue: 2024, receipts: 1200000 };
+  const form = document.getElementById("inputs");
+  const $ = (id) => document.getElementById(id);
+  let company = "";
+
+  document.querySelectorAll(".yr0").forEach(e => e.textContent = YEAR);
+  [1,2,3].forEach(i => document.querySelectorAll(".yr" + i).forEach(e => e.textContent = YEAR - i));
+
+  const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  const short = (n) => {
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + "M";
+    if (n >= 1e3) return "$" + Math.round(n / 1e3) + "K";
+    return "$" + Math.round(n);
+  };
+  const num = (v) => { const x = parseFloat(v); return isFinite(x) && x >= 0 ? x : null; };
+
+  // ---------- Calculation (federal ASC) ----------
+  function qreParts(v) {
+    const wages = (v.engineers || 0) * (v.salary || 0) * Math.min(100, v.rd_pct || 0) / 100;
+    return { wages, contractors: (v.contractors || 0) * 0.65, supplies: v.supplies || 0, compute: v.compute || 0 };
+  }
+  function ascCredit(qre, priors) {
+    // priors: array of 3 numbers or nulls. Returns {credit, method}
+    const known = priors.filter(p => p !== null);
+    if (known.length < 3 || known.some(p => p === 0)) {
+      return { credit: 0.06 * qre, method: known.length < 3 && !known.some(p => p === 0) ? "6-unknown" : "6" };
+    }
+    const avg = known.reduce((a, b) => a + b, 0) / 3;
+    return { credit: Math.max(0, 0.14 * (qre - 0.5 * avg)), method: "14", avg };
+  }
+  function offsetEligible(v) {
+    const firstOk = v.first_revenue === null || v.first_revenue >= YEAR - 4;
+    const receiptsOk = (v.receipts || 0) < 5e6;
+    return { eligible: firstOk && receiptsOk, firstOk, receiptsOk };
+  }
+
+  function read() {
+    const fd = new FormData(form), v = {};
+    FIELDS.forEach(f => v[f] = num(fd.get(f)));
+    v.claimed = fd.get("claimed") === "on";
+    return v;
+  }
+
+  function render() {
+    const v = read();
+    const parts = qreParts(v);
+    const qre = parts.wages + parts.contractors + parts.supplies + parts.compute;
+    const priors = [v.py1, v.py2, v.py3];
+    const hi = ascCredit(qre, priors);
+    const lo = ascCredit(qre * 0.85, priors).credit * 0.79;
+
+    $("range").textContent = qre > 0 ? (short(lo) + " – " + short(hi.credit)) : "$0";
+    $("rangeNote").textContent = qre > 0 ? ("On " + usd(qre) + " of estimated qualified spend.") : "Enter your team and spend to see an estimate.";
+    $("method").textContent = hi.method === "14"
+      ? "ASC at 14% · prior 3-year average " + short(hi.avg)
+      : hi.method === "6" ? "ASC at 6% · a prior year had no R&D spend"
+      : "ASC at 6% · assumes no R&D history (add past years to refine)";
+
+    // Payroll offset
+    const off = offsetEligible(v);
+    const b = $("offsetBadge");
+    b.className = "badge " + (off.eligible ? "yes" : "no");
+    b.textContent = off.eligible ? "Likely eligible" : "Not eligible";
+    if (off.eligible) {
+      const usable = Math.min(hi.credit, 500000);
+      $("offsetNote").textContent = "Up to " + short(usable) + " could go against payroll tax this year, so it saves cash before you owe income tax" + (hi.credit > 500000 ? " ($500K annual cap)." : ".");
+    } else {
+      const why = [];
+      if (!off.receiptsOk) why.push("gross receipts are $5M or more");
+      if (!off.firstOk) why.push("first revenue was before " + (YEAR - 4));
+      $("offsetNote").textContent = "Because " + why.join(" and ") + ". The credit still reduces income tax and carries forward up to 20 years.";
+    }
+
+    // Past years (6% floor per year, since earlier history is unknown)
+    const rows = [];
+    let missed = 0;
+    [1, 2, 3].forEach(i => {
+      const q = priors[i - 1];
+      if (q === null) { rows.push([YEAR - i, "–", "–"]); return; }
+      const c = 0.06 * q;
+      missed += c;
+      rows.push([YEAR - i, usd(q), usd(c)]);
+    });
+    const anyPast = priors.some(p => p !== null);
+    $("pastTable").innerHTML =
+      "<tr><th>Year</th><th>Qualified spend</th><th>Est. credit</th></tr>" +
+      rows.map(r => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>").join("") +
+      "<tr class='total'><td>Total</td><td></td><td>" + (anyPast ? usd(missed) : "–") + "</td></tr>";
+    if (v.claimed) {
+      $("missed").textContent = "$0";
+      $("missedNote").textContent = "You've marked past years as claimed.";
+    } else if (!anyPast) {
+      $("missed").textContent = "–";
+      $("missedNote").textContent = "Add past-year spend to see what may be left on the table.";
+    } else {
+      $("missed").textContent = short(missed);
+      $("missedNote").textContent = "Conservative estimate. Generally claimable by amending returns within 3 years.";
+    }
+
+    // Breakdown of the credit, proportional to each QRE category
+    const cats = [["Wages", parts.wages, ""], ["Development compute", parts.compute, "compute"], ["Contractors (65%)", parts.contractors, ""], ["Supplies", parts.supplies, ""]];
+    const maxShare = Math.max(1, ...cats.map(c => c[1]));
+    $("bars").innerHTML = cats.map(([name, amt, cls]) => {
+      const credit = qre > 0 ? hi.credit * amt / qre : 0;
+      return "<div class='bar " + cls + "'><span class='name'>" + name + "</span><div class='track'><div class='fill' style='width:" + (100 * amt / maxShare).toFixed(1) + "%'></div></div><span class='amt'>" + short(credit) + "</span></div>";
+    }).join("");
+    const share = qre > 0 ? parts.compute / qre : 0;
+    $("computeCallout").innerHTML = parts.compute > 0
+      ? "<strong>Compute is " + Math.round(share * 100) + "% of your qualified spend</strong>, about " + short(hi.credit * share) + " of the credit. A calculator that only asks for an R&amp;D total, or only for payroll, would likely miss it."
+      : "No development compute entered. For most AI teams, training and experimentation spend is one of the largest qualifying costs.";
+
+    syncUrl(v);
+    window.__estimate = { company: company || null, tax_year: YEAR, qualified_spend: Math.round(qre),
+      credit_low: Math.round(lo), credit_high: Math.round(hi.credit), method: hi.method,
+      payroll_offset_eligible: off.eligible, possibly_unclaimed_past_3y: v.claimed ? 0 : Math.round(missed),
+      inputs: Object.fromEntries(FIELDS.map(f => [f, v[f]])) };
+  }
+
+  // ---------- URL prefill (one-to-many) ----------
+  function syncUrl(v) {
+    const p = new URLSearchParams();
+    if (company) p.set("company", company);
+    FIELDS.forEach(f => { if (v[f] !== null) p.set(f, v[f]); });
+    if (v.claimed) p.set("claimed", "1");
+    history.replaceState(null, "", location.pathname + "?" + p.toString());
+  }
+  function load() {
+    const p = new URLSearchParams(location.search);
+    const fromUrl = FIELDS.some(f => p.has(f));
+    FIELDS.forEach(f => {
+      const val = p.has(f) ? p.get(f) : (fromUrl ? "" : DEFAULTS[f]);
+      form.elements[f].value = val;
+    });
+    form.elements.claimed.checked = p.get("claimed") === "1";
+    company = (p.get("company") || "").trim().slice(0, 80);
+    if (company) {
+      const s = document.createElement("span");
+      s.className = "for";
+      s.textContent = ": " + company;
+      $("forCompany").replaceChildren(s);
+      document.title = "R&D credit estimate for " + company;
+      $("leadForm").elements.lead_company.value = company;
+    }
+  }
+
+  // ---------- UI ----------
+  form.addEventListener("input", render);
+  $("talkBtn").addEventListener("click", () => {
+    $("leadForm").classList.add("open");
+    $("talkBtn").style.display = "none";
+    $("leadForm").elements.name.focus();
+  });
+  window.submitLead = function (e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const lead = { name: fd.get("name"), email: fd.get("email"), company: fd.get("lead_company"), source: company ? "personalized-link" : "organic", estimate: window.__estimate };
+    $("payload").textContent = JSON.stringify(lead, null, 2);
+    $("leadForm").classList.remove("open");
+    $("leadDone").style.display = "block";
+    return false;
+  };
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); }
+  $("copyLink").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href); toast("Link copied"); }
+    catch { prompt("Copy this link:", location.href); }
+  });
+  $("reset").addEventListener("click", () => { history.replaceState(null, "", location.pathname); company = ""; $("forCompany").replaceChildren(); load(); render(); });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
