@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque · Sample outbound list</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --ink:#17181a; --muted:#63666c; --line:#e4e2dc; --accent:#2f5bea; --compute:#e2582b; --warn:#8a5a00; --warn-soft:#fbf1dc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
+  .brandbar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding-bottom:16px; margin-bottom:18px; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:9px; font-weight:700; font-size:18px; color:inherit; text-decoration:none; }
+  .byline { font-size:12.5px; color:var(--muted); }
+  .tag { font-size:12px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:var(--warn); background:var(--warn-soft); border-radius:999px; padding:3px 10px; }
+  h1 { font-size:clamp(28px,3.6vw,40px); line-height:1.12; margin:16px 0 10px; letter-spacing:-.02em; }
+  .lede { color:var(--muted); max-width:680px; margin:0 0 22px; font-size:16px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+  @media (max-width:640px) { .stats { grid-template-columns:1fr; } }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .stat .v { font-size:28px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .stat .k { font-size:13px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  .co { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; }
+  .top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  h3 { margin:0; font-size:18px; letter-spacing:-.01em; }
+  .site { font-size:13px; color:var(--muted); text-decoration:none; }
+  .site:hover { text-decoration:underline; }
+  .credit { text-align:right; }
+  .credit .k { display:block; font-size:12px; color:var(--muted); }
+  .credit .v { font-size:20px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .seg { margin:8px 0 12px; font-size:14px; }
+  dl { display:grid; grid-template-columns:repeat(4,auto); gap:8px 16px; margin:0 0 14px; justify-content:start; }
+  @media (max-width:520px) { dl { grid-template-columns:repeat(2,auto); } }
+  dt { font-size:12px; color:var(--muted); }
+  dd { margin:0; font-size:14px; font-weight:500; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  details { font-size:13px; color:var(--muted); flex:1 1 200px; }
+  summary { cursor:pointer; color:var(--ink); font-weight:500; }
+  details p { margin:6px 0 0; line-height:1.5; }
+  .btn { background:var(--ink); color:#fff; text-decoration:none; font-weight:600; font-size:14px; border-radius:10px; padding:9px 14px; white-space:nowrap; }
+  .btn:hover { background:#000; }
+  .how { margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; font-size:14px; }
+  .how h2 { font-size:17px; margin:0 0 8px; }
+  .how ul { margin:0; padding-left:18px; color:var(--muted); }
+  .how li { margin:4px 0; }
+  code { font-size:12.5px; background:#f3f2ee; border-radius:5px; padding:1px 5px; }
+  .disclaimer { margin-top:22px; font-size:12.5px; color:var(--muted); }
+  .disclaimer strong { color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar">
+    <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#17181a"/><circle cx="13" cy="13" r="4.2" fill="#e2582b"/></svg><span>Torque</span></a>
+    <span class="byline">A concept for Rivet by Daniel Zonneveld · not an official Rivet product</span>
+  </div>
+  <span class="tag">Rough public estimates, not tax advice</span>
+  <h1>Sample outbound list: 10 AI startups</h1>
+  <p class="lede">Seed to Series A AI companies with heavy compute spend that aren't listed as Rivet clients. Each link opens the estimator with that company's numbers already loaded, ready to drop into a first email.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="v">10</div><div class="k">target companies</div></div>
+    <div class="stat"><div class="v">$4.59M–$6.84M</div><div class="k">combined estimated 2026 federal credit</div></div>
+    <div class="stat"><div class="v">8 of 10</div><div class="k">likely able to use it against payroll tax</div></div>
+  </div>
+
+  <div class="grid">
+    <article class="co">
+      <div class="top">
+        <div><h3>Dyna Robotics</h3><a class="site" href="https://www.dyna.co" target="_blank" rel="noopener">dyna.co</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$1.02M–$1.52M</span></div>
+      </div>
+      <p class="seg">Robotics foundation models</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Series A $120M (Sep 2025)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>90</dd></div>
+        <div><dt>Payroll offset</dt><dd>Likely</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Physical Intelligence (PI)</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 90 R&amp;D staff x $220K avg salary x 80% R&amp;D time; $8M/yr development compute; $1.5M supplies; revenue ~$3M. Basis: $120M Series A (The Robot Report, Sep 2025); ~130 staff Mar 2026 (Revelio), 159 Nov 2026 (TipRanks); supplies = robot parts used in testing. Revenue assumed.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Dyna+Robotics&amp;engineers=90&amp;salary=220000&amp;rd_pct=80&amp;compute=8000000&amp;contractors=0&amp;supplies=1500000&amp;first_revenue=2025&amp;receipts=3000000">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>Prime Intellect</h3><a class="site" href="https://www.primeintellect.ai" target="_blank" rel="noopener">primeintellect.ai</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$938K–$1.4M</span></div>
+      </div>
+      <p class="seg">AI infra: decentralized and RL training</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Series A $130M (Jul 2026)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>45</dd></div>
+        <div><dt>Payroll offset</dt><dd>No</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Modal</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 45 R&amp;D staff x $230K avg salary x 80% R&amp;D time; $15M/yr development compute; revenue ~$100M. Basis: $130M Series A led by Radical (SiliconANGLE, Jul 2026); 40-80 staff per Latka/Tracxn; &gt;$100M annualized revenue reported, so no payroll offset.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Prime+Intellect&amp;engineers=45&amp;salary=230000&amp;rd_pct=80&amp;compute=15000000&amp;contractors=0&amp;supplies=0&amp;first_revenue=2024&amp;receipts=100000000">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>Axiom Math</h3><a class="site" href="https://axiommath.ai" target="_blank" rel="noopener">axiommath.ai</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$733K–$1.09M</span></div>
+      </div>
+      <p class="seg">AI for math and code verification (model training)</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Series A $200M (Mar 2026)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>35</dd></div>
+        <div><dt>Payroll offset</dt><dd>Likely</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Cognition</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 35 R&amp;D staff x $260K avg salary x 90% R&amp;D time; $10M/yr development compute; revenue ~$0. Basis: ~43 employees Jun 2026 (Caplight), ~40 (Fortune via aiwiki); $64M seed Oct 2025 + $200M Series A Mar 2026 (Madrona). Assumed pre-revenue.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Axiom+Math&amp;engineers=35&amp;salary=260000&amp;rd_pct=90&amp;compute=10000000&amp;contractors=0&amp;supplies=0&amp;receipts=0">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>Inception</h3><a class="site" href="https://www.inceptionlabs.ai" target="_blank" rel="noopener">inceptionlabs.ai</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$541K–$806K</span></div>
+      </div>
+      <p class="seg">Foundation models (diffusion LLMs for code and text)</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Seed $50M (Nov 2025)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>35</dd></div>
+        <div><dt>Payroll offset</dt><dd>Likely</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Cursor</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 35 R&amp;D staff x $250K avg salary x 85% R&amp;D time; $6M/yr development compute; revenue ~$2M. Basis: $50M seed led by Menlo (BusinessWire, Nov 2025); Dealroom lists &lt;100 staff; training its own models. Revenue assumed.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Inception&amp;engineers=35&amp;salary=250000&amp;rd_pct=85&amp;compute=6000000&amp;contractors=0&amp;supplies=0&amp;first_revenue=2025&amp;receipts=2000000">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>Deep Cogito</h3><a class="site" href="https://www.deepcogito.com" target="_blank" rel="noopener">deepcogito.com</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$383K–$570K</span></div>
+      </div>
+      <p class="seg">Post-training and open models</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Series A $43M (Aug 2026)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>20</dd></div>
+        <div><dt>Payroll offset</dt><dd>Likely</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Modal</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 20 R&amp;D staff x $250K avg salary x 90% R&amp;D time; $5M/yr development compute; revenue ~$2M. Basis: $43M Series A led by TQ Ventures (SiliconANGLE, Aug 2026); 10-50 staff (TrueUp, AI Market Watch); a Nov 2026 Form D may signal a follow-on round. Revenue assumed.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Deep+Cogito&amp;engineers=20&amp;salary=250000&amp;rd_pct=90&amp;compute=5000000&amp;contractors=0&amp;supplies=0&amp;first_revenue=2025&amp;receipts=2000000">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>Hedra</h3><a class="site" href="https://www.hedra.com" target="_blank" rel="noopener">hedra.com</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$352K–$524K</span></div>
+      </div>
+      <p class="seg">Generative video models, now also post-training and inference infra</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Series A $32M (May 2025)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>30</dd></div>
+        <div><dt>Payroll offset</dt><dd>No</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Pika</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 30 R&amp;D staff x $210K avg salary x 75% R&amp;D time; $4M/yr development compute; revenue ~$6M. Basis: $32M Series A led by a16z (TechCrunch, May 2025); 50-56 staff mid-2026 (TipRanks, StartupHub); launched Model Factory post-training/inference platform Nov 2026 (SiliconANGLE). Revenue assumed, could exceed $5M.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Hedra&amp;engineers=30&amp;salary=210000&amp;rd_pct=75&amp;compute=4000000&amp;contractors=0&amp;supplies=0&amp;first_revenue=2024&amp;receipts=6000000">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>Tahoe Therapeutics</h3><a class="site" href="https://www.tahoebio.ai" target="_blank" rel="noopener">tahoebio.ai</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$279K–$415K</span></div>
+      </div>
+      <p class="seg">AI biology: virtual cell models</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Series A $30M (Aug 2025)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>15</dd></div>
+        <div><dt>Payroll offset</dt><dd>Likely</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Chai Discovery</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 15 R&amp;D staff x $190K avg salary x 85% R&amp;D time; $1.5M/yr development compute; $3M supplies; revenue ~$0. Basis: $30M raise led by Amplify (BusinessWire, Aug 2025); ~25 employees (Built In, PitchBook, Revelio); supplies = single-cell lab reagents. Assumed pre-revenue.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Tahoe+Therapeutics&amp;engineers=15&amp;salary=190000&amp;rd_pct=85&amp;compute=1500000&amp;contractors=0&amp;supplies=3000000&amp;receipts=0">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>Relace</h3><a class="site" href="https://relace.ai" target="_blank" rel="noopener">relace.ai</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$156K–$232K</span></div>
+      </div>
+      <p class="seg">Models and infra for AI coding agents</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Series A $23M (Oct 2025)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>10</dd></div>
+        <div><dt>Payroll offset</dt><dd>Likely</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Cursor</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 10 R&amp;D staff x $220K avg salary x 85% R&amp;D time; $2M/yr development compute; revenue ~$2M. Basis: $23M Series A led by a16z (SiliconANGLE, Oct 2025); team of 7-8 (YC directory, press), hiring. Revenue assumed.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Relace&amp;engineers=10&amp;salary=220000&amp;rd_pct=85&amp;compute=2000000&amp;contractors=0&amp;supplies=0&amp;first_revenue=2024&amp;receipts=2000000">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>HUD</h3><a class="site" href="https://www.hud.ai" target="_blank" rel="noopener">hud.ai</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$132K–$197K</span></div>
+      </div>
+      <p class="seg">RL environments and evals for AI agents</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Seed (YC W25)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>16</dd></div>
+        <div><dt>Payroll offset</dt><dd>Likely</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>AfterQuery</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 16 R&amp;D staff x $190K avg salary x 75% R&amp;D time; $1M/yr development compute; revenue ~$3M. Basis: YC W25, team size 24 on YC directory; seed per YC job posts. Revenue assumed.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=HUD&amp;engineers=16&amp;salary=190000&amp;rd_pct=75&amp;compute=1000000&amp;contractors=0&amp;supplies=0&amp;first_revenue=2025&amp;receipts=3000000">Open their estimate →</a>
+      </div>
+    </article>
+    <article class="co">
+      <div class="top">
+        <div><h3>Osmosis</h3><a class="site" href="https://osmosis.ai" target="_blank" rel="noopener">osmosis.ai</a></div>
+        <div class="credit"><span class="k">Est. 2026 credit</span><span class="v">$57K–$85K</span></div>
+      </div>
+      <p class="seg">RL post-training platform</p>
+      <dl>
+        <div><dt>Stage</dt><dd>Seed $6.3M (Oct 2025)</dd></div>
+        <div><dt>Est. R&amp;D staff</dt><dd>5</dd></div>
+        <div><dt>Payroll offset</dt><dd>Likely</dd></div>
+        <div><dt>Similar Rivet client</dt><dd>Modal</dd></div>
+      </dl>
+      <div class="foot">
+        <details><summary>Assumptions</summary><p>ROUGH PUBLIC ESTIMATE: 5 R&amp;D staff x $180K avg salary x 90% R&amp;D time; $600K/yr development compute; revenue ~$500K. Basis: $6.3M seed co-led by CRV and Audacious (Oct 2025); team size 6 on YC directory (W25). Revenue assumed.</p></details>
+        <a class="btn" href="https://rd-credit-estimator.vercel.app/?company=Osmosis&amp;engineers=5&amp;salary=180000&amp;rd_pct=90&amp;compute=600000&amp;contractors=0&amp;supplies=0&amp;first_revenue=2025&amp;receipts=500000">Open their estimate →</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="how">
+    <h2>How this list was made</h2>
+    <ul>
+      <li>US AI companies at seed to Series A that train models or run AI infrastructure, so compute is a large share of their R&amp;D spend.</li>
+      <li>Companies shown as clients on rivet.tax were excluded. Each "similar Rivet client" is a company rivet.tax lists publicly.</li>
+      <li>Headcount comes from funding announcements, the YC directory and headcount trackers. Salary, R&amp;D time, compute and revenue are assumptions, shown under each company.</li>
+      <li>The list and every link come from one CSV via <code>generate_links.py</code>. The same script works on 10 rows or 10,000.</li>
+    </ul>
+  </section>
+
+  <p class="disclaimer"><strong>Rough public estimates, not tax advice.</strong> Figures are outside-in guesses, not information from these companies. Federal credit only, Alternative Simplified Credit method. Torque is a concept built by Daniel Zonneveld as part of an application to Rivet. It is not affiliated with or endorsed by Rivet or the companies listed.</p>
+</div>
+</body>
+</html>

@@ -40,3 +40,11 @@ The input CSV needs only a `company` column. Every other column is optional and 
 - The range runs from a low end (15% of spend doesn't qualify, × 0.79 for the §280C reduced credit) up to the full credit.
 - Payroll offset requires revenue under $5M and first revenue within the 5-year window that includes this year. It's capped at $500K a year.
 - Not covered: state credits and Section 174/174A.
+
+## Public target list
+
+`/targets` shows the 10 researched companies with their links. Rebuild it after editing the CSV:
+
+```bash
+python3 build_targets_page.py targets_input.csv --base-url https://rd-credit-estimator.vercel.app > targets.html
+```
