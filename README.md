@@ -1,4 +1,4 @@
-# Riveter: R&D Credit Estimator for AI Startups (concept)
+# Clinch: R&D Credit Estimator for AI Startups (concept)
 
 A concept for Rivet by Daniel Zonneveld. Not an official Rivet product. Illustrative estimate, not tax advice.
 
