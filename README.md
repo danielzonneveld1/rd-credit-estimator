@@ -1,4 +1,4 @@
-# Rivet Gun: R&D Credit Estimator for AI Startups (concept)
+# Riveter: R&D Credit Estimator for AI Startups (concept)
 
 A concept for Rivet by Daniel Zonneveld. Not an official Rivet product. Illustrative estimate, not tax advice.
 
