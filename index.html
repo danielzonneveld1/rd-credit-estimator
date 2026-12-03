@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinch · R&amp;D Credit Estimator for AI Startups</title>
+<title>Torque · R&amp;D Credit Estimator for AI Startups</title>
 <meta name="description" content="Estimate your federal R&D tax credit, including GPU and cloud compute. Illustrative estimate, not tax advice.">
 <style>
   :root {
@@ -118,7 +118,7 @@
 <body>
 <div class="wrap">
   <div class="brandbar">
-    <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#17181a"/><circle cx="13" cy="13" r="4.2" fill="#e2582b"/></svg><span>Clinch</span></div>
+    <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="#17181a"/><circle cx="13" cy="13" r="4.2" fill="#e2582b"/></svg><span>Torque</span></div>
     <span class="byline">A concept for Rivet by Daniel Zonneveld · not an official Rivet product</span>
   </div>
   <div class="notice"><span class="tag">Illustrative estimate, not tax advice</span><span>Federal credit only</span></div>
@@ -234,7 +234,7 @@
   </div>
 
   <div class="disclaimer">
-    <p><strong>Illustrative estimate, not tax advice.</strong> Clinch is a concept built by Daniel Zonneveld as part of an application to Rivet. It is not affiliated with or endorsed by Rivet. Federal credit only, using the Alternative Simplified Credit (ASC). State credits and Section 174/174A are not included. Whether work qualifies depends on the IRS four-part test and your records.</p>
+    <p><strong>Illustrative estimate, not tax advice.</strong> Torque is a concept built by Daniel Zonneveld as part of an application to Rivet. It is not affiliated with or endorsed by Rivet. Federal credit only, using the Alternative Simplified Credit (ASC). State credits and Section 174/174A are not included. Whether work qualifies depends on the IRS four-part test and your records.</p>
     <details>
       <summary>How the estimate is calculated</summary>
       <ul>
@@ -377,7 +377,7 @@
     company = (name || "").trim().slice(0, 80);
     $("eyebrow").hidden = !company;
     $("title").textContent = company ? "Estimate for " + company : "R&D Credit Estimator for AI Startups";
-    document.title = company ? "R&D credit estimate for " + company + " · Clinch" : "Clinch · R&D Credit Estimator for AI Startups";
+    document.title = company ? "R&D credit estimate for " + company + " · Torque" : "Torque · R&D Credit Estimator for AI Startups";
     lead.elements.lead_company.value = company;
   }
   function load() {
